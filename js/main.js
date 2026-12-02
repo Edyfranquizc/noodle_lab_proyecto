@@ -118,10 +118,82 @@ const tablaFlotante = document.getElementById('tabla-flotante');
 const heroBottlesSection = document.getElementById('hero-bottles-section');
 const clickHint = document.getElementById('click-hint');
 
+/* En mobile (hasta 768px) no se entiende que los elementos de la tabla son botones.
+   Por eso, al tocar la bolsa mostramos la tabla y bajamos SOLOS a "Elige tu caldo".
+   matchMedia le pregunta al navegador si el @media (max-width: 768px) del CSS está activo ahora mismo. */
+const esMobile = window.matchMedia('(max-width: 768px)');
+
+/* Cuánto se queda la tabla a la vista (en milisegundos) antes de bajar.
+   Alcanza para que aparezcan los 6 elementos, uno tras otro, y se alcancen a ver. */
+const ESPERA_TABLA_MOBILE = 1800;
+
+let bajadaTimer = null;
+
+/* IR A "ELIGE TU CALDO"
+   Desbloquea el scroll, muestra la sección de botellas y baja hasta ella con scroll suave.
+   Si recibe un sabor (cerdo, pollo...), además "levanta" esa botella con un resplandor.
+   La usan dos cosas: los elementos de la tabla (con sabor) y el toque a la bolsa en mobile (sin sabor). */
+function irASeccionCaldos(flavor) {
+
+    document.body.classList.remove('no-scroll');
+
+    const yaEstaVisible = heroBottlesSection?.classList.contains('is-visible');
+
+    heroBottlesSection?.classList.add('is-visible');
+
+    const delay = yaEstaVisible ? 0 : 550;
+
+    setTimeout(() => {
+        heroBottlesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, delay);
+
+    if (flavor) {
+
+        const bottle = document.querySelector(`.bottle-item[data-flavor="${flavor}"]`);
+
+        if (bottle) {
+            bottle.classList.add('highlight');
+            setTimeout(() => bottle.classList.remove('highlight'), 1800);
+        }
+
+    }
+
+}
+
 if (portadaBtn) {
 
     portadaBtn.addEventListener('click', () => {
 
+        /* MOBILE: mostrar la tabla y bajar sola a "Elige tu caldo" */
+        if (esMobile.matches) {
+
+            const tablaYaVisible = tablaFlotante?.classList.contains('is-visible');
+
+            /* add y no toggle: en mobile la tabla ya no se esconde al tocar de nuevo */
+            tablaFlotante?.classList.add('is-visible');
+
+            if (clickHint) {
+                clickHint.style.display = 'none';
+            }
+
+            /* Dejamos lista la sección de caldos ahora (queda debajo, fuera de pantalla).
+               Así, cuando empiece la bajada, ya existe y el scroll es continuo, sin saltos. */
+            heroBottlesSection?.classList.add('is-visible');
+
+            /* Si tocan otra vez mientras esperan (o la tabla ya estaba visible), bajamos de inmediato */
+            clearTimeout(bajadaTimer);
+
+            if (tablaYaVisible) {
+                irASeccionCaldos();
+            } else {
+                bajadaTimer = setTimeout(irASeccionCaldos, ESPERA_TABLA_MOBILE);
+            }
+
+            return;
+
+        }
+
+        /* DESKTOP: igual que antes (mostrar u ocultar la tabla) */
         if (tablaFlotante) {
             tablaFlotante.classList.toggle('is-visible');
         }
@@ -174,34 +246,7 @@ const elementosQuimicos = document.querySelectorAll('.elemento-quimico');
 
 elementosQuimicos.forEach((elemento) => {
 
-    const irABotella = () => {
-
-        document.body.classList.remove('no-scroll');
-
-        const yaEstaVisible = heroBottlesSection?.classList.contains('is-visible');
-
-        heroBottlesSection?.classList.add('is-visible');
-
-        const delay = yaEstaVisible ? 0 : 550;
-
-        setTimeout(() => {
-            heroBottlesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, delay);
-
-        const flavor = elemento.dataset.flavor;
-
-        if (flavor) {
-
-            const bottle = document.querySelector(`.bottle-item[data-flavor="${flavor}"]`);
-
-            if (bottle) {
-                bottle.classList.add('highlight');
-                setTimeout(() => bottle.classList.remove('highlight'), 1800);
-            }
-
-        }
-
-    };
+    const irABotella = () => irASeccionCaldos(elemento.dataset.flavor);
 
     elemento.addEventListener('click', irABotella);
 

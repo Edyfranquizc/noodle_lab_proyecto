@@ -1917,3 +1917,28 @@ body.lock-scroll { overflow: hidden; }
     .status-element { animation: none; }
     .status-liquid { animation: none; width: 70%; }
 }
+
+
+/* ----- Tabla periódica: aparición escalonada en mobile ----- */
+/* Al tocar la bolsa, los 6 elementos "saltan" uno tras otro (cada uno 0.12s después del anterior).
+   Así se nota que aparecieron y que hay algo que mirar, mientras la página se prepara para bajar.
+   animation-fill-mode: backwards = durante la espera cada elemento queda invisible (estado inicial),
+   y al terminar la animación vuelve a sus estilos normales, así el :hover sigue funcionando. */
+@keyframes elemento-pop {
+    from { opacity: 0; transform: scale(0.4) translateY(12px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .tabla-flotante.is-visible .elemento-quimico { animation: elemento-pop 0.45s ease backwards; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(1) { animation-delay: 0s; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(2) { animation-delay: 0.12s; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(3) { animation-delay: 0.24s; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(4) { animation-delay: 0.36s; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(5) { animation-delay: 0.48s; }
+    .tabla-flotante.is-visible .elemento-quimico:nth-child(6) { animation-delay: 0.6s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tabla-flotante.is-visible .elemento-quimico { animation: none; }
+}
