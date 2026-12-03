@@ -6,6 +6,9 @@
 
 const cart = {};
 
+/* Nombre con el que se guarda el carrito en localStorage */
+const STORAGE_KEY = 'noodlelab-carrito';
+
 let productState = { id: null, qty: 1, extra: false, returnable: false };
 
 let cartView = 'cart';
@@ -53,6 +56,36 @@ const cartTotal = () => Object.entries(cart).reduce((sum, [key, qty]) => {
     return sum + unitPriceOf(id, returnable) * qty;
 
 }, 0);
+
+
+/* TIENDA — GUARDAR Y RECUPERAR EL CARRITO (localStorage) */
+
+function saveCart() {
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch (error) {
+        console.warn('No se pudo guardar el carrito:', error.message);
+    }
+
+}
+
+function loadCart() {
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+
+        /* Solo se recuperan productos que existen y con cantidades válidas */
+        Object.entries(saved).forEach(([key, qty]) => {
+            if (MENU[parseKey(key).id] && Number.isInteger(qty) && qty > 0) {
+                cart[key] = Math.min(MAX_QTY, qty);
+            }
+        });
+    } catch (error) {
+        console.warn('No se pudo recuperar el carrito:', error.message);
+    }
+
+}
 
 
 /* TIENDA — CONTADOR DEL ÍCONO DEL CARRITO */
@@ -293,6 +326,8 @@ function addFromProduct() {
 
     }
 
+    saveCart();
+
     cartView = 'cart';
 
     updateBadge(true);
@@ -325,6 +360,8 @@ function changeQty(key, delta) {
 
     }
 
+    saveCart();
+
     updateBadge();
 
     renderCart();
@@ -334,6 +371,8 @@ function changeQty(key, delta) {
 function clearCart() {
 
     Object.keys(cart).forEach((key) => delete cart[key]);
+
+    saveCart();
 
     updateBadge();
 
@@ -347,6 +386,8 @@ function confirmOrder() {
     confirmedTotal = cartTotal();
 
     Object.keys(cart).forEach((key) => delete cart[key]);
+
+    saveCart();
 
     cartView = 'success';
 
@@ -605,7 +646,9 @@ document.addEventListener('keydown', (event) => {
 
 });
 
-/* Estado inicial del contador y del carrito */
+/* Estado inicial: recupera lo guardado y dibuja el contador y el carrito */
+loadCart();
+
 updateBadge();
 
 renderCart();
