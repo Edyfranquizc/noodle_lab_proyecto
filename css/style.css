@@ -1942,3 +1942,87 @@ body.lock-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .tabla-flotante.is-visible .elemento-quimico { animation: none; }
 }
+
+/* =========================================================
+   RESEÑAS (GRID)
+   ========================================================= */
+.reviews-section {
+    padding: 100px 60px;
+    background: var(--bg-lab-white);
+    border-top: 1px solid rgba(43, 43, 43, 0.1);
+}
+.reviews-container { max-width: 1100px; margin: 0 auto; }
+
+/* Grid asimétrico: una ficha destacada alta, dos chicas y una ancha */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 20px;
+}
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+    background: var(--bg-crema);
+    border: 1.5px solid var(--brand-graphite);
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(43, 43, 43, 0.1); }
+.review-card--featured { grid-row: span 2; background: var(--brand-graphite); color: var(--bg-lab-white); }
+.review-card--wide { grid-column: span 2; background: var(--bg-lab-white); }
+
+.review-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+/* Mini elemento de la tabla periódica, con el color de cada caldo */
+.review-element {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+}
+.review-element small { align-self: flex-start; margin: 0 0 3px 8px; font-size: 9px; }
+.review-element--cerdo { background: var(--brand-sage-lab); color: var(--bg-lab-white); }
+.review-element--vegano { background: var(--bg-lab-white); border: 1.5px solid var(--brand-graphite); }
+.review-element--pollo { background: var(--brand-orange); }
+.review-element--res { background: var(--brand-chili-red); color: var(--bg-lab-white); }
+
+.review-stars { color: var(--brand-chili-red); font-size: 14px; letter-spacing: 2px; white-space: nowrap; }
+.review-card blockquote { font-size: 14px; line-height: 1.7; }
+.review-card--featured blockquote { margin: auto 0; font-family: var(--font-heading); font-size: 26px; font-weight: 600; line-height: 1.4; }
+
+.review-author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed currentColor;
+}
+.review-author strong { font-family: var(--font-heading); font-size: 14px; }
+.review-author span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+
+@media (max-width: 1000px) {
+    .reviews-section { padding: 80px 40px; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .review-card--featured { grid-row: auto; grid-column: span 2; }
+    .review-card--wide { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+    .reviews-section { padding: 60px 20px; }
+    .reviews-grid { grid-template-columns: 1fr; gap: 14px; }
+    .review-card--featured, .review-card--wide { grid-column: auto; }
+    .review-card { padding: 20px; }
+    .review-card--featured blockquote { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .review-card { transition: none; }
+}
