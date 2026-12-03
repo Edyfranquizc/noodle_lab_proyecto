@@ -67,8 +67,8 @@ Este repositorio abarca desde la conceptualización de la interfaz (UI/UX) hasta
 - 🛒 **Carrito de Compras (UI):** Gestión de pedidos en tiempo real y visualización de productos.
 - 📩 **Formulario de Contacto Activo:** Integrado con **Formspree.io** para procesamiento de mensajes sin servidor backend.
 - 🛵 **Sección de Delivery «Sin Moverte»:** Accesos directos a Rappi, PedidosYa y MP Delivery para pedir desde donde estés.
--❓ **Preguntas Frecuentes:** Sección de FAQ con acordeón interactivo.
--🚧 **Páginas de Estado:** Página 404 personalizada y sección de blog en construcción
+- ❓ **Preguntas Frecuentes:** Sección de FAQ con acordeón interactivo.
+- 🚧 **Páginas de Estado:** Página 404 personalizada y sección de blog en construcción
 
 ---
 
