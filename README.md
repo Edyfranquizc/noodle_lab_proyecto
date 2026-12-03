@@ -65,6 +65,8 @@ Este repositorio abarca desde la conceptualización de la interfaz (UI/UX) hasta
 - ⚛️ **Tabla Periódica de Sabores:** Selector interactivo para explorar 6 variedades de caldos *(Cerdo, Pollo, Vegano, Pescado, Res y Picante)*.
 - 📜 **Scroll Reveal Interactivo:** Animaciones por desplazamiento utilizando `IntersectionObserver`.
 - 🛒 **Carrito de Compras (UI):** Gestión de pedidos en tiempo real y visualización de productos.
+- 💾 **Carrito Persistente:** El pedido se guarda con `localStorage` y no se pierde al actualizar o cerrar la página.
+- ⭐ **Reseñas «Resultados del ensayo»:** Fichas de opiniones de ejemplo con diseño de tabla periódica, foto de cliente y distribución responsive con CSS Grid.
 - 📩 **Formulario de Contacto Activo:** Integrado con **Formspree.io** para procesamiento de mensajes sin servidor backend.
 - 🛵 **Sección de Delivery «Sin Moverte»:** Accesos directos a Rappi, PedidosYa y MP Delivery para pedir desde donde estés.
 - ❓ **Preguntas Frecuentes:** Sección de FAQ con acordeón interactivo.
