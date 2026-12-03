@@ -2,7 +2,7 @@
 🍜🧪 NOODLE / LAB
 La Fórmula del Ramen Urbano
 
-Sitio en vivo Behance HTML5 CSS3 JavaScript
+Behance HTML5 CSS3 JavaScript
 
 <p align="center"> <strong>Identidad de marca y desarrollo web interactivo para un laboratorio de ramen <em>take-away</em> en Buenos Aires, Argentina.</strong> </p> </div>
 📌 Sobre el Proyecto
@@ -13,9 +13,11 @@ Su concepto clave aborda el ramen desde una perspectiva sintética y experimenta
 
 Este repositorio abarca desde la conceptualización de la interfaz (UI/UX) hasta la implementación frontend responsive, ofreciendo una experiencia digital dinámica e inmersiva.
 
-🌐 Sitio online: noodlelabproyecto.vercel.app
+🎨 ¿Quieres ver el desarrollo de la identidad visual completa?
+👉 Ver Identidad Visual en Behance
 
-🎨 ¿Quieres ver el desarrollo de la identidad visual completa? 👉 Ver Identidad Visual en Behance
+🌐 ¿Quieres ver el sitio en funcionamiento?
+👉 Ver sitio en Vercel
 
 🎨 Sistema de Diseño (Design System)
 🎨 Paleta Cromática
@@ -34,53 +36,33 @@ IBM Plex Mono: Utilizada en cuerpos de texto, datos técnicos y UI, aportando la
 Lucide Icons: Iconografía vectorial coherente (destacando el uso de flask-conical).
 Branding Vectorial: Isologotipo SVG propio adaptable con versiones clara y oscura (logo-noodle-lab-blanco.svg).
 📧 Piezas de Marca
-Banner de Mailing: Pieza gráfica para campañas de email marketing, alineada a la paleta y tipografías de la marca. 👉 Ver en Behance
+Banner de Mailing: Pieza gráfica para campañas de email marketing, alineada a la paleta y tipografías de la marca. Disponible en Behance.
 ✨ Funcionalidades Destacadas
 🧪 Splash Screen Animado: Pantalla de carga con isotipo interactivo y barra de progreso.
 ⚡ Hero Section Inmersiva: Maquetación en doble columna con presentación del concepto y llamados a la acción (CTA).
 📱 Navegación Responsive: Menú contextual en Grid y menú hamburguesa adaptado con micro-interacciones.
 ⚛️ Tabla Periódica de Sabores: Selector interactivo para explorar 6 variedades de caldos (Cerdo, Pollo, Vegano, Pescado, Res y Picante).
 📜 Scroll Reveal Interactivo: Animaciones por desplazamiento utilizando IntersectionObserver.
-🛒 Carrito de Compras (UI): Cards por caldo con ingredientes y precio, gestión de pedidos en tiempo real (sumar y restar cantidades) y visualización de productos.
+🛒 Carrito de Compras (UI): Gestión de pedidos en tiempo real y visualización de productos.
 🛵 Sección de Delivery «Sin Moverte»: Accesos directos a Rappi, PedidosYa y MP Delivery para pedir desde donde estés.
 ❓ Preguntas Frecuentes: Sección de FAQ con acordeón interactivo.
 📩 Formulario de Contacto Activo: Integrado con Formspree.io para procesamiento de mensajes sin servidor backend.
 🚧 Páginas de Estado: Página 404 personalizada y sección de blog en construcción.
-📄 Menú Digital: Carta oficial descargable en PDF.
 🛠️ Tecnologías Utilizadas
 HTML5: Estructuración semántica y accesible.
 CSS3: Variables globales, Flexbox, CSS Grid y animaciones personalizadas.
-JavaScript (Vanilla ES6+): Lógica del carrito, DOM dinámico e IntersectionObserver, separado en tres archivos con responsabilidades claras.
+JavaScript (Vanilla ES6+): Lógica del carrito, DOM dinámico e IntersectionObserver.
 Formspree: Integración serverless para el formulario de contacto.
 Lucide Icons: Librería ligera de iconos vectoriales.
 Vercel: Deploy y hosting del sitio.
 📁 Estructura del Proyecto
-NOODLE_LAB_PROYECTO/
-├── blog/
-│   └── index.html            # Sección de blog en construcción
-├── css/
-│   └── style.css             # Hoja de estilos principal y variables
-├── img/
-│   ├── logo-noodle-lab-vector.svg
-│   └── ...                   # Recursos gráficos y fotografías de productos
-├── js/
-│   ├── main.js               # Interacciones DOM, Scroll Reveal y FAQ
-│   ├── tienda-datos.js       # Set de datos de los productos (menú y precios)
-│   └── carrito.js            # Cards de producto y lógica del carrito
-├── 404.html                  # Página de error personalizada
-├── index.html                # Landing page principal
-├── Noodle-Lab_Menu_FINAL.pdf # Menú digital descargable
-└── README.md                 # Documentación del repositorio
 
-💡 Orden de carga del JS: main.js → tienda-datos.js → carrito.js. El carrito depende de los datos de la tienda, por eso se carga al final.
+NOODLE_LAB_PROYECTO/ ├── blog/ │ └── index.html # Sección de blog en construcción ├── css/ │ └── style.css # Hoja de estilos principal y variables ├── img/ │ ├── logo-noodle-lab-vector.svg │ └── ... # Recursos gráficos y fotografías de productos ├── js/ │ ├── carrito.js # Lógica del carrito de compras │ ├── main.js # Interacciones DOM, Scroll Reveal y FAQ │ └── tienda-datos.js # Set de datos de los productos ├── 404.html # Página de error personalizada ├── index.html # Landing page principal ├── Noodle-Lab_Menu_FINAL.pdf # Menú digital descargable └── README.md # Documentación del repositorio
 
-🚀 Próximas Mejoras
-
-Ideas para seguir evolucionando el proyecto usando APIs gratuitas y sin necesidad de backend propio:
-
-[ ] 📲 WhatsApp + localStorage: El carrito se guarda en el navegador (persiste al recargar la página) y se envía como pedido directo por WhatsApp.
-[ ] 🌦️ Open-Meteo: Banner de clima en la home que le da vida al sitio (¡más ganas de ramen cuando hace frío!).
-[ ] 🗺️ Leaflet: Mapa interactivo con el punto de retiro take away.
+🔮 Próximas Mejoras
+📲 WhatsApp + localStorage: El carrito se guarda en el navegador y se envía como pedido por WhatsApp.
+🌦️ Open-Meteo: Banner de clima en la home para darle más vida al sitio.
+🗺️ Leaflet: Mapa interactivo con el punto de retiro take away.
 🚀 Instalación y Ejecución Local
 
 Al estar desarrollado en JavaScript Vanilla, el proyecto no requiere instalación de dependencias ni gestores de paquetes.
@@ -91,7 +73,8 @@ Ejecutar el proyecto: Abre el archivo index.html en tu navegador preferido o uti
 👩‍💻 Autora
 <div align="left">
 
-Edygar Franquiz UX/UI Designer & Frontend Developer
+Edygar Franquiz
+UX/UI Designer & Frontend Developer
 
 Behance GitHub
 
